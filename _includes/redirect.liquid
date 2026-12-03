@@ -1,0 +1,21 @@
+{%- comment -%}
+  Instant redirect page. Usage: {% include redirect.liquid target="/#blog" %}
+  (The theme's own `redirect:` front matter waits 3 seconds, which feels broken for a menu button.)
+{%- endcomment -%}
+{%- assign target = include.target | relative_url -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting…</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ target }}">
+    <meta http-equiv="refresh" content="0; url={{ target }}">
+    <script>
+      location.replace('{{ target }}');
+    </script>
+  </head>
+  <body>
+    <a href="{{ target }}">Continue</a>
+  </body>
+</html>

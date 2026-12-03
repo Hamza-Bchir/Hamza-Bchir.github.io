@@ -1,0 +1,45 @@
+{%- comment -%}
+  One clickable row in the homepage Blog section.
+  Usage: {% include post_row.liquid post=post %}
+  Front matter it reads from the post: title, date, description, thumbnail (optional), redirect (optional),
+  hide_date: true (optional, e.g. for a coming-soon post).
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign row_external = false -%}
+{%- if p.redirect -%}
+  {%- if p.redirect contains '://' -%}
+    {%- assign row_href = p.redirect -%}
+    {%- assign row_external = true -%}
+  {%- else -%}
+    {%- assign row_href = p.redirect | relative_url -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign row_href = p.url | relative_url -%}
+{%- endif -%}
+<li>
+  <a
+    class="home-row home-row-link"
+    href="{{ row_href }}"
+    {% if row_external %}
+      target="_blank" rel="noopener"
+    {% endif %}
+  >
+    {%- if p.thumbnail -%}
+      {%- if p.thumbnail contains '://' -%}
+        {%- assign thumb = p.thumbnail -%}
+      {%- else -%}
+        {%- assign thumb = p.thumbnail | relative_url -%}
+      {%- endif -%}
+      <div class="home-row-thumb"><img src="{{ thumb }}" alt="" loading="lazy"></div>
+    {%- endif -%}
+    <div class="home-row-body">
+      <div class="home-row-title">{{ p.title }}</div>
+      {%- unless p.hide_date -%}
+        <div class="home-row-meta">{{ p.date | date: '%B %-d, %Y' }}</div>
+      {%- endunless -%}
+      {%- if p.description -%}
+        <div class="home-row-desc">{{ p.description }}</div>
+      {%- endif -%}
+    </div>
+  </a>
+</li>

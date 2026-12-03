@@ -1,0 +1,119 @@
+---
+---
+{%- comment -%}
+  One row in the homepage Publications section, rendered by jekyll-scholar for each
+  entry of _bibliography/papers.bib. Used as: {% bibliography --template bib_row %}
+
+  BibTeX fields it reads:
+    title, author, journal / booktitle, year     -> title, authors, venue line
+    preview = {my_paper.png}                     -> image on the left (file in assets/img/publication_preview/)
+    description = {One or two sentences...}      -> summary paragraph
+    html, arxiv, pdf, code, demo, video, slides, poster, website  -> the "a / b / c" links
+  The title links to html, else website, else arXiv, else pdf.
+  Your own name (scholar.first_name / last_name in _config.yml) is shown in bold.
+{%- endcomment -%}
+{%- if entry.pdf -%}
+  {%- if entry.pdf contains '://' -%}
+    {%- assign pdf_url = entry.pdf -%}
+  {%- else -%}
+    {%- assign pdf_url = entry.pdf | prepend: '/assets/pdf/' | relative_url -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign pdf_url = null -%}
+{%- endif -%}
+{%- if entry.arxiv -%}
+  {%- assign arxiv_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}
+{%- else -%}
+  {%- assign arxiv_url = null -%}
+{%- endif -%}
+{%- if entry.html -%}
+  {%- if entry.html contains '://' -%}
+    {%- assign html_url = entry.html -%}
+  {%- else -%}
+    {%- assign html_url = entry.html | prepend: '/assets/html/' | relative_url -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign html_url = null -%}
+{%- endif -%}
+{%- assign title_url = html_url | default: entry.website | default: arxiv_url | default: pdf_url -%}
+<div class="home-row">
+  {%- if entry.preview -%}
+    {%- if entry.preview contains '://' -%}
+      {%- assign preview_url = entry.preview -%}
+    {%- else -%}
+      {%- assign preview_url = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url -%}
+    {%- endif -%}
+    <div class="home-row-thumb"><img src="{{ preview_url }}" alt="" loading="lazy"></div>
+  {%- endif -%}
+  <div class="home-row-body">
+    <div class="home-row-title">
+      {%- if title_url -%}
+        <a href="{{ title_url }}">{{ entry.title }}</a>
+      {%- else -%}
+        {{ entry.title }}
+      {%- endif -%}
+    </div>
+
+    <div class="home-row-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign last = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign is_self = false -%}
+        {%- if site.scholar.last_name contains last and site.scholar.first_name contains author.first -%}
+          {%- assign is_self = true -%}
+        {%- endif -%}
+        {%- assign coauthor_url = null -%}
+        {%- assign key = last | downcase | remove_accents -%}
+        {%- for coauthor in site.data.coauthors[key] -%}
+          {%- if coauthor.firstname contains author.first -%}
+            {%- assign coauthor_url = coauthor.url -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if is_self -%}
+          <strong>
+            {{- author.first }}
+            {{ author.last -}}
+          </strong>
+        {%- elsif coauthor_url -%}
+          <a href="{{ coauthor_url }}">
+            {{- author.first }}
+            {{ author.last -}}
+          </a>
+        {%- else -%}
+          {{ author.first }}
+          {{ author.last }}
+        {%- endif -%}
+        {%- unless forloop.last -%},{{ ' ' }}{%- endunless -%}
+      {%- endfor -%}
+    </div>
+
+    {%- assign venue = entry.journal | default: entry.booktitle | default: entry.school | default: entry.publisher -%}
+    <div class="home-row-meta">
+      {%- if venue -%}
+        <em>{{ venue }}</em>
+        {%- if entry.year -%},{{ ' ' }}{%- endif -%}
+      {%- endif -%}
+      {{- entry.year -}}
+    </div>
+
+    {%- capture links -%}
+      {%- if html_url -%}<a href="{{ html_url }}">project page</a>|{%- endif -%}
+      {%- if entry.website -%}<a href="{{ entry.website }}">website</a>|{%- endif -%}
+      {%- if arxiv_url -%}<a href="{{ arxiv_url }}">arXiv</a>|{%- endif -%}
+      {%- if pdf_url -%}<a href="{{ pdf_url }}">pdf</a>|{%- endif -%}
+      {%- if entry.code -%}<a href="{{ entry.code }}">code</a>|{%- endif -%}
+      {%- if entry.demo -%}<a href="{{ entry.demo }}">demo</a>|{%- endif -%}
+      {%- if entry.video -%}<a href="{{ entry.video }}">video</a>|{%- endif -%}
+      {%- if entry.slides -%}<a href="{{ entry.slides }}">slides</a>|{%- endif -%}
+      {%- if entry.poster -%}<a href="{{ entry.poster }}">poster</a>|{%- endif -%}
+    {%- endcapture -%}
+    {%- assign link_list = links | strip | split: '|' -%}
+    {%- if link_list.size > 0 -%}
+      <div class="home-row-links">{{ link_list | join: ' / ' }}</div>
+    {%- endif -%}
+
+    {%- if entry.description -%}
+      <div class="home-row-desc">{{ entry.description }}</div>
+    {%- endif -%}
+  </div>
+</div>
