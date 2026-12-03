@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 136" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <style>
-.disc{fill:#1E1B4B}.ba{stroke:#F8F9FF}.ha{stroke:#3BC9DB}.dot{fill:#F03E3E}
-@media (prefers-color-scheme: dark){.disc{fill:#EEF0FF}.ba{stroke:#1E1B4B}.ha{stroke:#3B5BDB}.dot{fill:#FA5252}}
+.disc{fill:#1E1B4B}.ba{stroke:#F8F9FF}.ha{stroke:#3BC9DB}.dot{fill:#748FFC}
+@media (prefers-color-scheme: dark){.disc{fill:#EEF0FF}.ba{stroke:#1E1B4B}.ha{stroke:#3B5BDB}.dot{fill:#4C6EF5}}
 </style>
 <circle class="disc" cx="68" cy="68" r="68"/>
-<path class="ba" d="M106 68C108 82 106 94 94 96L47 96C35 96 29 90 30 79" stroke-width="10"/>
-<path class="ha" d="M40 28L78 28L50 48C38 57 40 80 64 80L88 80" stroke-width="10"/>
-<circle class="dot" cx="115.3" cy="114" r="11"/>
+<path class="ba" d="M106 64C108 78 106 90 94 92L47 92C35 92 29 86 30 75" stroke-width="10"/>
+<path class="ha" d="M40 24L78 24L50 44C38 53 40 76 64 76L88 76" stroke-width="10"/>
+<circle class="dot" cx="68" cy="114" r="9.5"/>
 </svg>
