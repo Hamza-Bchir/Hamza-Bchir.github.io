@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 136" width="136" height="136" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Monogram of the Arabic letters ha and ba in a round seal">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="28" x2="0" y2="80"><stop offset="0" stop-color="#3B5BDB"/><stop offset="1" stop-color="#1098AD"/></linearGradient></defs>
+<circle cx="68" cy="68" r="66" fill="#EEF0FF"/>
+<path d="M106 68C108 82 106 94 94 96L47 96C35 96 29 90 30 79" stroke="#1E1B4B" stroke-width="7"/>
+<path d="M40 28L78 28L50 48C38 57 40 80 64 80L88 80" stroke="url(#g)" stroke-width="7"/>
+<circle cx="115.3" cy="114" r="7" fill="#FA5252"/>
+</svg>
